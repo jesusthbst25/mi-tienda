@@ -75,7 +75,7 @@ flowchart TB
 
 ## Tests
 
-There are more than 180, and they guard what must not fail: the till adds up, a payment is never counted twice, debts are summed correctly, a damaged backup never wipes the data. They run on every change, along with a full APK build.
+There are more than 200, and they guard what must not fail: the till adds up, a payment is never counted twice, debts are summed correctly, a damaged backup never wipes the data. They run on every change, along with a full APK build.
 
 ```bash
 npm test                  # shop rules (JavaScript)

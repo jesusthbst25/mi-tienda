@@ -75,7 +75,7 @@ flowchart TB
 
 ## Pruebas
 
-Son más de 180 y cuidan lo que no puede fallar: que las cuentas cuadren, que un Yape no se cuente dos veces, que los fiados sumen bien, que una copia dañada no borre nada. Corren solas en cada cambio, junto con el armado del APK.
+Son más de 200 y cuidan lo que no puede fallar: que las cuentas cuadren, que un Yape no se cuente dos veces, que los fiados sumen bien, que una copia dañada no borre nada. Corren solas en cada cambio, junto con el armado del APK.
 
 ```bash
 npm test                  # las reglas de la tienda (JavaScript)
