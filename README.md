@@ -44,23 +44,24 @@ El porqué de cada decisión está en [Cómo funciona por dentro](docs/como-func
 
 ## Cómo está armada
 
+En verde, lo que hace Android con Java. En amarillo, la app web con JavaScript.
+
 ```mermaid
-flowchart LR
-  aviso([Aviso de la app Yape]) --> lector
-
-  subgraph android ["Android, en Java"]
-    lector[Lee y entiende el aviso] --> voz[Lo dice en voz alta]
-    lector --> espera[(Yapes por entregar)]
-  end
-
-  subgraph web ["App web, en JavaScript"]
-    reglas[Reglas de la tienda] --> pantallas["Vender, Caja, Fiados, Precios"]
-    reglas <--> datos[(IndexedDB)]
-  end
-
-  espera -->|entrega| reglas
+%%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 34}}}%%
+flowchart TB
+  aviso([Llega un aviso de Yape]) --> lector[Lee y entiende el aviso]
+  lector --> espera[(Yapes por entregar)]
+  lector --> voz[Lo dice en voz alta]
+  espera -->|entrega| reglas[Reglas de la tienda]
   reglas -->|confirma| espera
+  reglas <--> datos[(Datos, en IndexedDB)]
+  reglas --> pantallas[Pantallas]
   datos --> copia[(Copia de seguridad)]
+
+  classDef android fill:#1b6b60,stroke:#0f4a42,color:#ffffff
+  classDef web fill:#ffc928,stroke:#c98f00,color:#12312e
+  class aviso,lector,espera,voz,copia android
+  class reglas,datos,pantallas web
 ```
 
 | Carpeta | Qué hay |

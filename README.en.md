@@ -44,23 +44,24 @@ The reasoning behind each decision is in [How it works](docs/como-funciona.md) (
 
 ## How it fits together
 
+In green, what Android does in Java. In yellow, the web app in JavaScript.
+
 ```mermaid
-flowchart LR
-  notice([Yape notification]) --> reader
-
-  subgraph android ["Android shell, Java"]
-    reader[Reads and parses it] --> voice[Says it out loud]
-    reader --> queue[(Payments to deliver)]
-  end
-
-  subgraph web ["Web app, JavaScript"]
-    rules[Shop rules] --> screens["Selling, Till, Credit, Prices"]
-    rules <--> data[(IndexedDB)]
-  end
-
-  queue -->|delivers| rules
+%%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 34}}}%%
+flowchart TB
+  notice([A Yape notification arrives]) --> reader[Reads and parses it]
+  reader --> queue[(Payments to deliver)]
+  reader --> voice[Says it out loud]
+  queue -->|delivers| rules[Shop rules]
   rules -->|confirms| queue
+  rules <--> data[(Data, in IndexedDB)]
+  rules --> screens[Screens]
   data --> backup[(Backup)]
+
+  classDef android fill:#1b6b60,stroke:#0f4a42,color:#ffffff
+  classDef web fill:#ffc928,stroke:#c98f00,color:#12312e
+  class notice,reader,queue,voice,backup android
+  class rules,data,screens web
 ```
 
 | Folder | Contents |
