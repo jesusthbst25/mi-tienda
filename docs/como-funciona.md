@@ -127,7 +127,9 @@ Está en [dinero.js](../web/js/logica/dinero.js), [caja.js](../web/js/logica/caj
 
 En Android, las pantallas van dentro del APK y se muestran desde ahí. La app no pide el permiso de internet, así que no puede mandar nada aunque quisiera. Lo único que sale es lo que el vendedor comparte con un toque, por ejemplo un recordatorio por WhatsApp, y la copia que Android guarda en la cuenta de Google de esa persona.
 
-En un navegador, un service worker guarda la app la primera vez que se abre. Con internet trae lo último, y si tarda más de 3 segundos usa lo guardado. Las fotos de los productos se guardan la primera vez que se ven; mientras tanto, sin internet, sale su dibujo. Está en [sw.js](../web/sw.js) y se prueba en [sw.test.js](../tests/web/sw.test.js).
+En un navegador, un service worker guarda la app la primera vez que se abre. Con internet trae lo último; si tarda más de 3 segundos o el servidor contesta con un error, usa lo guardado. Las fotos de los productos se guardan la primera vez que se ven; mientras tanto, sin internet, sale su dibujo. Está en [sw.js](../web/sw.js) y se prueba en [sw.test.js](../tests/web/sw.test.js).
+
+La primera visita todavía no tiene nada guardado, y los módulos son todo o nada: si falta uno, la app no arranca. Por eso [index.html](../web/index.html) lleva un guion corto que nota el archivo que faltó, vuelve a cargar durante 10 segundos y, si no hay forma, lo dice y ofrece un botón. Va escrito en la misma página, para que no pueda faltar él también. Se prueba en [arranque.test.js](../tests/web/arranque.test.js).
 
 ## 8. La copia que se guarda sola
 

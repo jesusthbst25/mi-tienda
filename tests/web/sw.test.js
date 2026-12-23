@@ -111,3 +111,16 @@ test('sin internet, lo que nunca se guardó da error y no se queda esperando', a
   const { pedir } = encender({ red: async () => { throw new TypeError('sin internet'); } });
   assert.equal((await pedir('fotos/pan.webp')).type, 'error');
 });
+
+test('si el servidor contesta con un error, usa lo guardado', async () => {
+  const archivo = 'https://ana.github.io/mi-tienda/app/js/app.js';
+  const red = async () => new Response('no disponible', { status: 503 });
+  const { pedir, guardado } = encender({ red, guardado: { [VERSION]: { [archivo]: new Response('guardado') } } });
+  assert.equal(await (await pedir('js/app.js')).text(), 'guardado');
+  assert.equal(guardado[VERSION][archivo].status, 200, 'el error no debe tapar lo guardado');
+});
+
+test('si el servidor contesta con un error y no hay nada guardado, entrega ese error', async () => {
+  const { pedir } = encender({ red: async () => new Response('no está', { status: 404 }) });
+  assert.equal((await pedir('fotos/pan.webp')).status, 404);
+});

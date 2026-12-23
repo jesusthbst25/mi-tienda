@@ -2,6 +2,13 @@
 
 Lo más nuevo primero.
 
+## Solo en la versión para navegador (23 de diciembre de 2026)
+
+La app de Android no cambia: sigue en la 2.4.2.
+
+- Corregido: si el servidor contestaba con un error, la app no abría aunque ya estuviera guardada en el celular. Ahora usa lo guardado.
+- Corregido: si al abrirla por primera vez no llegaba un archivo, la pantalla se quedaba en blanco. Ahora prueba de nuevo sola y, si no puede, lo dice y ofrece un botón.
+
 ## 2.4.2 (22 de diciembre de 2026)
 
 - Nuevo: una página para descargar la app y probarla sin instalar, con una tienda inventada.

@@ -7,6 +7,28 @@
     <meta name="color-scheme" content="light">
     <meta name="description" content="Caja, fiados, precios y aviso de Yape para tu bodega.">
     <title>Mi Tienda</title>
+    <script>
+      // Si al abrir no llega un archivo de la app (mal internet, o el servidor falló), prueba de nuevo sola.
+      // A los 10 segundos deja de insistir y lo dice. Va aquí, y no en un archivo, para que no pueda faltar.
+      let probando = false;
+      function reintentar() {
+        if (probando) return;
+        probando = true;
+        const fallando = Date.now() - Number(sessionStorage.getItem('primerFallo'));
+        const esNuevo = fallando > 60000;
+        if (esNuevo) sessionStorage.setItem('primerFallo', Date.now());
+        if (esNuevo || fallando < 10000) {
+          setTimeout(() => location.reload(), 1000);
+          return;
+        }
+        document.getElementById('pantalla').innerHTML = `<section>
+          <div class="vacio"><h1>No se pudo abrir la app</h1><p>Revisa tu internet y prueba de nuevo.</p></div>
+          <button type="button" class="boton-borde" onclick="location.reload()">Probar de nuevo</button></section>`;
+      }
+      addEventListener('error', ({ target }) => {
+        if (target.tagName === 'SCRIPT' || target.rel === 'stylesheet') reintentar();
+      }, true);
+    </script>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="iconos/icono-192.png" type="image/png">
     <link rel="apple-touch-icon" href="iconos/icono-180.png">

@@ -1,6 +1,6 @@
 // Service worker: guarda la app para que abra sin internet (iPhone y navegador; Android ya la lleva dentro).
 // Si cambias algún archivo, sube el número de VERSION para que los celulares bajen lo nuevo.
-const VERSION = 'mi-tienda-v9';
+const VERSION = 'mi-tienda-v10';
 
 // Las fotos de los productos (fotos/) no van aquí: cada una se guarda la primera vez que se ve.
 const ARCHIVOS = [
@@ -81,7 +81,7 @@ self.addEventListener('activate', (evento) => {
 
 const TRES_SEGUNDOS = 3000;
 
-// Primero internet (para tener lo último); si no hay o tarda más de 3 segundos, lo guardado.
+// Primero internet (para tener lo último); si no hay, tarda más de 3 segundos o contesta con un error, lo guardado.
 // Lo que nunca se guardó, como una foto que se ve por primera vez, se espera lo que haga falta.
 async function redPrimero(pedido) {
   const cache = await caches.open(VERSION);
@@ -93,11 +93,11 @@ async function redPrimero(pedido) {
     () => null,
   );
   const aTiempo = await Promise.race([deInternet, new Promise((resolve) => { setTimeout(resolve, TRES_SEGUNDOS, null); })]);
-  if (aTiempo) return aTiempo;
+  if (aTiempo?.ok) return aTiempo;
   const guardada = await cache.match(pedido, { ignoreSearch: true });
   if (guardada) return guardada;
-  if (pedido.mode === 'navigate') return cache.match('index.html');
-  return (await deInternet) ?? Response.error();
+  const portada = pedido.mode === 'navigate' && (await cache.match('index.html'));
+  return portada || (await deInternet) || Response.error();
 }
 
 self.addEventListener('fetch', (evento) => {

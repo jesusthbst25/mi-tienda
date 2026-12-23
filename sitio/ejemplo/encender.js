@@ -57,4 +57,9 @@ async function encender() {
 
 // Los controles («Que llegue un Yape») están en la página de afuera. Quien llega aquí directo, va a esa página.
 if (window.self === window.top) location.replace('../probar.html');
-else window.demostracion = encender();
+else {
+  window.demostracion = encender().catch((error) => {
+    console.error(error);
+    window.reintentar(); // está en la portada de la app
+  });
+}

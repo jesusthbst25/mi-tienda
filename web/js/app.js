@@ -344,9 +344,9 @@ async function iniciar() {
     await cargar();
   } catch (error) {
     console.error(error);
-    document.getElementById('pantalla').innerHTML = `<div class="bloque">
-      <p class="vacio-titulo">No se pudo abrir la app</p>
-      <p>Ciérrala y vuelve a abrirla. Si sigue igual, revisa que el celular tenga espacio libre.</p></div>`;
+    document.getElementById('pantalla').innerHTML = `<section class="vacio">
+      <h1>No se pudo abrir la app</h1>
+      <p>Ciérrala y vuelve a abrirla. Si sigue igual, revisa que el celular tenga espacio libre.</p></section>`;
     return;
   }
   navigator.storage?.persist?.().catch(() => {});
