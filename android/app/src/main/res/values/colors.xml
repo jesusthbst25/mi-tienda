@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mismos colores que web/css/app.css -->
+    <color name="maiz">#FFFFC928</color>
+    <color name="papel">#FFFFFFFF</color>
+    <color name="pared">#FFDCEFEA</color>
+</resources>

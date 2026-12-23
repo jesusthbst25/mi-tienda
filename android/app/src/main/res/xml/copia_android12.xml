@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 en adelante: a Google y al pasar a otro celular va solo la copia. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="respaldo/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="respaldo/" />
+    </device-transfer>
+</data-extraction-rules>

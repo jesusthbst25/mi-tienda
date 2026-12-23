@@ -1,0 +1,16 @@
+{
+  "name": "mi-tienda",
+  "version": "2.4.2",
+  "private": true,
+  "description": "App para el vendedor de una bodega: caja, fiados, precios y aviso de Yape.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/web/*.test.js\"",
+    "web": "node herramientas/servidor.js",
+    "sitio": "node herramientas/armar-sitio.js"
+  }
+}

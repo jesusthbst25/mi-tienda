@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Son datos, no código: que no cuenten en las estadísticas ni llenen las comparaciones.
+web/js/datos/codigos.js linguist-generated=true
+docs/fotos-libres.md linguist-documentation=true

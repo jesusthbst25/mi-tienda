@@ -1,0 +1,60 @@
+# En cada cambio corre las pruebas y arma el APK. En la rama main, además publica la página.
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Reglas de la tienda (Node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node: [22, 26]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+
+  android:
+    name: Avisos de Yape y APK
+    runs-on: ubuntu-24.04 # ya trae Java 21 y el SDK de Android 36
+    steps:
+      - uses: actions/checkout@v7
+      # Se firma con una llave nueva que se pierde al terminar. Sirve para saber que el APK se arma,
+      # no para actualizar la app: esa se firma en la computadora de siempre.
+      - run: ANDROID_SDK="$ANDROID_HOME" JDK="$JAVA_HOME_21_X64" bash android/build-apk.sh
+
+  pagina:
+    name: Publicar la página
+    if: github.ref == 'refs/heads/main'
+    needs: [web, android]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    concurrency:
+      group: pagina
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: npm run sitio
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _sitio
+      - id: publicar
+        uses: actions/deploy-pages@v5

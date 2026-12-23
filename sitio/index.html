@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffc928">
+    <meta name="color-scheme" content="light">
+    <title>Mi Tienda: la caja de tu bodega, en el celular</title>
+    <meta name="description" content="App gratis para bodegas del Perú: cobra, apunta los fiados y te avisa en voz alta cuando te yapean. Funciona sin internet.">
+    <link rel="canonical" href="{{pagina}}">
+    <link rel="icon" href="app/iconos/icono-192.png" type="image/png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_PE">
+    <meta property="og:url" content="{{pagina}}">
+    <meta property="og:title" content="Mi Tienda: la caja de tu bodega, en el celular">
+    <meta property="og:description" content="Cobra, apunta los fiados y te avisa en voz alta cuando te yapean. Gratis.">
+    <meta property="og:image" content="{{pagina}}portada.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <link rel="stylesheet" href="pagina.css">
+    <script type="module" src="pagina.js"></script>
+  </head>
+  <body>
+    <header class="fachada">
+      <div class="letrero">
+        <p class="nombre">Mi Tienda</p>
+        <a class="ver-codigo" href="{{codigo}}">Ver el código en GitHub</a>
+      </div>
+      <div class="toldo" aria-hidden="true"></div>
+
+      <div class="adentro">
+        <div class="mensaje">
+          <h1>La caja de tu bodega, en el celular</h1>
+          <p class="bajada solo-android">Cobra, apunta los fiados y te avisa en voz alta cuando te yapean.</p>
+          <p class="bajada solo-iphone">Cobra, apunta los fiados y te dice cuánta plata debe haber en la caja.</p>
+          <div class="descarga solo-android">
+            <a class="boton" id="descargar" href="{{apk}}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.500M6.500 10l5.500 5.500 5.500-5.500M4.500 20h15"/></svg>
+              <span>Descargar para Android</span></a>
+            <p class="datos">Gratis y sin anuncios. Pesa&nbsp;9&nbsp;MB. Sirve desde Android&nbsp;7.</p>
+          </div>
+          <div class="descarga solo-iphone">
+            <a class="boton" href="app/"><span>Abrir en tu iPhone</span></a>
+            <p class="datos">Es gratis y sin anuncios.</p>
+          </div>
+          <a class="probarla solo-celular" href="probar.html">Probarla sin instalar</a>
+        </div>
+
+        <div class="prueba">
+          <div class="celular"><iframe id="demo" title="Mi Tienda funcionando con datos inventados"></iframe></div>
+          <div class="nota">
+            <p><strong>Pruébala aquí mismo.</strong> Es la app de verdad, con una tienda inventada.</p>
+            <p>Alguien está comprando leche y pan. ¿Qué pasa si te yapea?</p>
+            <button type="button" class="boton boton-yape" id="yape" disabled>Que llegue un Yape</button>
+            <label><input type="checkbox" id="voz"> Con voz, como en la tienda</label>
+          </div>
+        </div>
+
+        <svg class="gato" viewBox="20 43 65 41" aria-hidden="true">
+          <defs><clipPath id="detras"><path d="M0 0h108v77H0z"/></clipPath></defs>
+          <g clip-path="url(#detras)"><g class="asoma"><g transform="translate(54 79)">
+            <path d="M-17 0C-19-12-18-22-17-29c.3-1.600 1.800-2 3-1l7 6c4-1.200 10-1.200 14 0l7-6c1.200-1 2.700-.6 3 1 1 7 2 17 0 29z" fill="#f08a2c"/>
+            <path d="M-14.500-25.500l5 4.300-5.500 4zM14.500-25.500l-5 4.300 5.500 4z" fill="#ffd9b0"/>
+            <path d="M-3-24.800h6l-1.200 6.500h-3.600zM-9-23.600l2.800-.7.600 4.500zM9-23.600l-2.800-.7-.6 4.500z" fill="#c4601a"/>
+            <ellipse cy="-5" rx="8" ry="5.500" fill="#fff3e2"/><path d="M-2.200-8.600h4.400L0-6.200z" fill="#12312e"/>
+            <g stroke="#12312e" fill="none" stroke-linecap="round"><path d="M-10-12.500c1.600-2.600 4.600-2.600 6.200 0M3.800-12.500c1.600-2.600 4.600-2.600 6.200 0" stroke-width="2.100"/><path d="M0-6.200v1.800M-3.800-4c1.200 1.600 3 1.600 3.800-.4.800 2 2.600 2 3.800.4" stroke-width="1.500"/></g>
+          </g></g></g>
+          <g transform="translate(76.500 62.500) scale(.9)"><path d="M-3-17h6v6c0 3 4.500 4.500 4.500 10V18h-15V-1C-7.500-6.500-3-8-3-11z" fill="#f4fbff"/><path d="M3-17v6c0 3 4.500 4.500 4.500 10V18h-4V-1C3.500-6 .5-8 .5-11v-6z" fill="#cfe3ee"/><rect x="-4" y="-20.500" width="8" height="5" rx="1.400" fill="#1e45be"/></g>
+          <g transform="translate(32.500 72.300)"><ellipse rx="11" ry="8.400" fill="#e9a44c"/><path d="M-11 0a11 8.400 0 0 0 22 0c-3 3.600-19 3.600-22 0z" fill="#c97f2c"/><path d="M-6.500-2.800C-3-.6 3-.6 6.500-2.800" stroke="#fbe0b0" stroke-width="2.600" fill="none" stroke-linecap="round"/></g>
+          <g class="patas"><rect x="40.300" y="73.500" width="10.400" height="8.600" rx="4.300" fill="#f08a2c"/><rect x="57.300" y="73.500" width="10.400" height="8.600" rx="4.300" fill="#f08a2c"/><path d="M43.800 78.600v2.600M47.200 78.600v2.600M60.800 78.600v2.600M64.200 78.600v2.600" stroke="#c4601a" stroke-width="1.200" stroke-linecap="round"/></g>
+        </svg>
+      </div>
+      <div class="mostrador" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section class="instalar" id="instalar">
+        <div class="boleta">
+          <h2>Cómo se instala</h2>
+          <p class="ya-baja" role="status" id="ya-baja"></p>
+          <ol class="solo-iphone">
+            <li><strong>Toca «Abrir en tu iPhone».</strong> Tiene que ser en Safari.</li>
+            <li><strong>Toca Compartir.</strong> Es el cuadrito con una flecha hacia arriba.</li>
+            <li><strong>Toca «Agregar a inicio».</strong> Queda con su ícono, como las demás apps. Ábrela siempre desde ahí.</li>
+          </ol>
+          <ol class="solo-android">
+            <li><strong>Toca «Descargar para Android».</strong> Si sale que el archivo puede ser dañino, toca «Descargar de todos modos».</li>
+            <li><strong>Abre el archivo «MiTienda.apk».</strong> Sale abajo cuando termina de bajar, y también en la carpeta Descargas.</li>
+            <li><strong>Dale permiso, una sola vez.</strong> Si dice que no puede instalar apps de esta fuente, toca «Configuración», activa «Permitir desde esta fuente» y vuelve atrás.</li>
+            <li><strong>Toca «Instalar» y luego «Abrir».</strong> Escribe el nombre de tu tienda y ya puedes vender.</li>
+          </ol>
+        </div>
+
+        <div class="ayuda">
+          <h2>¿En qué celular la pongo?</h2>
+          <p>En el de la tienda: el que tiene Yape con el número donde te pagan. Cada celular lleva su propia cuenta. Si la pones en dos, las ventas no se juntan.</p>
+          <h2>Si algo no sale</h2>
+          <details>
+            <summary>Dice que la app fue bloqueada</summary>
+            <p>Android desconfía de las apps que no vienen de Play Store y leen notificaciones. Mi Tienda las lee para avisarte de tus Yapes, y solo mira las de la app Yape.</p>
+            <p>Si te sale ese mensaje, tienes dos salidas:</p>
+            <ul>
+              <li>Pídele a quien te pasó este enlace que te la instale con un cable desde su computadora.</li>
+              <li>Usa la <a href="app/">versión para navegador</a>. Hace casi todo, pero los Yapes los anotas tú con un toque.</li>
+            </ul>
+            <p>En un Samsung puede ser el «Bloqueador automático». Está en Ajustes, Seguridad y privacidad. Apágalo, instala la app y vuelve a prenderlo.</p>
+          </details>
+          <details>
+            <summary>No me avisa cuando me yapean</summary>
+            <p>Abre Mi Tienda, entra a ajustes (arriba a la derecha) y toca «Activar». En la lista que sale, prende Mi Tienda.</p>
+            <p>Si Android dice «Configuración restringida», ve a Ajustes del celular, Aplicaciones, Mi Tienda. Toca los tres puntitos de arriba y luego «Permitir configuración restringida». Vuelve a la app y toca «Activar» otra vez.</p>
+          </details>
+          <details>
+            <summary>Tengo iPhone</summary>
+            <p>Abre la <a href="app/">versión para navegador</a> en Safari, toca Compartir y luego «Agregar a inicio». Hace todo menos avisarte de los Yapes, porque el iPhone no deja que una app lea las notificaciones de otra.</p>
+          </details>
+          <details>
+            <summary>Ya la tengo y quiero la versión nueva</summary>
+            <p>Descárgala otra vez y toca «Actualizar». Tus ventas, fiados y precios se quedan. Esta es la versión {{version}}.</p>
+          </details>
+          <details>
+            <summary>¿Alguien más puede ver mis ventas?</summary>
+            <p>No. La app no tiene permiso para usar internet. Todo se guarda en tu celular, y la copia va a tu propia cuenta de Google.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="pantallas" aria-labelledby="titulo-pantallas">
+        <h2 id="titulo-pantallas">Así se ve</h2>
+        <ul>
+          <li><img src="capturas/vender.webp" width="412" height="854" loading="lazy" alt="Pantalla de vender: la cuenta con leche y pan, los productos con su precio y el teclado."><p>Tocas los productos o escribes cuánto es.</p></li>
+          <li><img src="capturas/pagado.webp" width="412" height="854" loading="lazy" alt="La pantalla dice «¡Pagado!» con el monto, el nombre y el código del Yape."><p>Si te yapean, se cobra solo.</p></li>
+          <li><img src="capturas/fiados.webp" width="412" height="854" loading="lazy" alt="El cuaderno de fiados, con los clientes y cuánto debe cada uno."><p>El cuaderno de quién te debe.</p></li>
+          <li><img src="capturas/caja.webp" width="412" height="854" loading="lazy" alt="La caja del día: lo vendido en efectivo, Yape y fiado, y cuánta plata debe haber."><p>Cuánto vendiste y cuánta plata debe haber.</p></li>
+        </ul>
+        <a class="boton boton-claro solo-celular" href="probar.html">Probarla sin instalar</a>
+      </section>
+
+      <section class="por-dentro">
+        <h2>Cómo está hecha</h2>
+        <p>Es un proyecto de <a href="https://github.com/{{autor}}">{{autor}}</a> para una bodega de verdad en el Perú. Está escrita en JavaScript y Java, sin librerías de terceros, y todo el código está a la vista.</p>
+        <dl>
+          <div><dt>Lector de códigos de barras propio</dt><dd>Lee EAN-13, EAN-8 y UPC-A en la imagen de la cámara, sin internet. <a href="{{codigo}}/blob/main/web/js/logica/barras.js">barras.js</a></dd></div>
+          <div><dt>Cada Yape cuenta una sola vez</dt><dd>Aunque el aviso llegue repetido, con la app cerrada o con el celular apagándose a medio guardar. <a href="{{codigo}}/blob/main/web/js/datos/estado.js">estado.js</a></dd></div>
+          <div><dt>Sin permiso de internet</dt><dd>La app de Android ni siquiera lo pide: las ventas no tienen por dónde salir. <a href="{{codigo}}/blob/main/android/app/src/main/AndroidManifest.xml">AndroidManifest.xml</a></dd></div>
+          <div><dt>Pruebas automáticas</dt><dd>La plata, los fiados y la lectura de los avisos se revisan solos en cada cambio. <a href="{{codigo}}/actions">Ver las pruebas</a></dd></div>
+        </dl>
+        <a class="boton boton-claro" href="{{codigo}}">Ver el código en GitHub</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>Las fotos de los productos son de Open Food Facts, de Wikimedia Commons y de la propia tienda: <a href="{{codigo}}/blob/main/docs/fotos-libres.md">de dónde sale cada una</a>. Las marcas son de sus dueños.</p>
+      <p>Mi Tienda no tiene relación con Yape ni con el BCP.</p>
+    </footer>
+  </body>
+</html>

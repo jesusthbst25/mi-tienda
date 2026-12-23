@@ -1,0 +1,17 @@
+# La llave con que se firma la app: nunca se sube.
+android/llave/
+*.keystore
+*.jks
+
+# Lo que se arma solo. El APK va en «Releases».
+android/build/
+_sitio/
+*.apk
+
+# Notas personales
+privado/
+
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffc928">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Caja, fiados, precios y aviso de Yape para tu bodega.">
+    <title>Mi Tienda</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="iconos/icono-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="iconos/icono-180.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Mi Tienda">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="stylesheet" href="css/app.css">
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header id="cabecera" class="cabecera" hidden></header>
+      <div id="banda-yape" class="banda-yape" role="status" aria-live="assertive" hidden></div>
+      <main id="pantalla" class="pantalla" tabindex="-1"></main>
+      <nav id="pestanas" class="pestanas" aria-label="Secciones" hidden></nav>
+    </div>
+    <div id="capa-hoja" class="capa-hoja" hidden>
+      <div class="fondo-hoja" data-accion="cerrar-hoja"></div>
+      <section class="hoja" role="dialog" aria-modal="true"></section>
+    </div>
+    <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+    <noscript>Para usar Mi Tienda hay que activar JavaScript.</noscript>
+  </body>
+</html>

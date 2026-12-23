@@ -1,0 +1,4 @@
+/* Los cartelitos que explican qué haría el celular de verdad. */
+.globo { position: fixed; z-index: 30; left: 50%; bottom: 34%; width: min(340px, calc(100% - 32px)); padding: 20px; border-radius: 22px; background: var(--papel); box-shadow: 0 0 0 200vmax rgba(9, 30, 28, .55); text-align: center; transform: translateX(-50%); }
+.globo strong { display: block; min-height: 1.3em; margin-top: 6px; font-size: 21px; line-height: 1.25; }
+.globo button { min-height: 52px; margin-top: 16px; padding: 0 28px; border-radius: 14px; background: var(--tinta); color: #fff; font-weight: 700; }

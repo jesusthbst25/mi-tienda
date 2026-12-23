@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fondo y barras mientras abre la app; luego MainActivity pinta las barras de borde a borde. -->
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/pared</item>
+        <item name="android:statusBarColor">@color/maiz</item>
+        <item name="android:navigationBarColor">@color/papel</item>
+    </style>
+</resources>
